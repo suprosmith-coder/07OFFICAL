@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07Stinky - Official Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-purple: #b026ff;
+            --neon-pink: #ff00ff;
+            --dark-purple: #4a004a;
+            --medium-purple: #2a002a;
+            --light-purple: #1a001a;
+            --accent-blue: #00e5ff;
+            --black: #000000;
+            --text-white: #ffffff;
+            --text-glow: #f0f0f0;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(176, 38, 255, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 255, 0.05) 0%, transparent 25%);
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Oxanium', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Neon Glow Effects */
+        .neon-text {
+            text-shadow: 
+                0 0 5px var(--neon-purple),
+                0 0 10px var(--neon-purple),
+                0 0 15px var(--neon-purple),
+                0 0 20px var(--neon-pink),
+                0 0 35px var(--neon-pink),
+                0 0 40px var(--neon-pink);
+        }
+        
+        .neon-box {
+            box-shadow: 
+                0 0 5px var(--neon-purple),
+                0 0 10px rgba(176, 38, 255, 0.5),
+                0 0 15px rgba(176, 38, 255, 0.3),
+                inset 0 0 10px rgba(176, 38, 255, 0.1);
+        }
+        
+        .neon-border {
+            border: 2px solid var(--neon-purple);
+            box-shadow: 
+                0 0 5px var(--neon-purple),
+                0 0 10px rgba(176, 38, 255, 0.5),
+                inset 0 0 10px rgba(176, 38, 255, 0.1);
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(10, 0, 20, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--neon-pink);
+            box-shadow: 0 5px 25px rgba(255, 0, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+        
+        .brand-icon {
+            color: var(--neon-pink);
+            font-size: 2.5rem;
+            margin-right: 15px;
+            text-shadow: 0 0 15px var(--neon-pink);
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink); }
+            100% { text-shadow: 0 0 15px var(--neon-pink), 0 0 30px var(--neon-pink), 0 0 40px var(--neon-purple); }
+        }
+        
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .brand-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(176, 38, 255, 0.5);
+        }
+        
+        .brand-tagline {
+            font-size: 1rem;
+            color: var(--text-glow);
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        /* Profile Picture */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--neon-purple);
+            box-shadow: 
+                0 0 20px var(--neon-purple),
+                0 0 40px var(--neon-pink),
+                inset 0 0 20px rgba(176, 38, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--neon-pink), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(176, 38, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+        
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-glow);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 40px 0 80px;
+        }
+        
+        .left-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .right-column {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        /* Platform Links */
+        .platforms {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            position: relative;
+            color: var(--text-white);
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .platform-card {
+            background-color: var(--medium-purple);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-pink);
+            box-shadow: 
+                0 20px 40px rgba(255, 0, 255, 0.2),
+                0 0 30px rgba(176, 38, 255, 0.3);
+        }
+        
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+        }
+        
+        .platform-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .platform-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .platform-youtube .platform-icon {
+            color: #ff0000;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+        
+        .platform-discord .platform-icon {
+            color: #5865F2;
+            text-shadow: 0 0 15px rgba(88, 101, 242, 0.7);
+        }
+        
+        .platform-card h3 {
+            font-size: 1.8rem;
+            color: var(--text-white);
+        }
+        
+        .platform-card p {
+            color: var(--text-glow);
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-youtube {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+        
+        .btn-youtube:hover {
+            background: linear-gradient(90deg, #cc0000, #990000);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+        }
+        
+        .btn-discord {
+            background: linear-gradient(90deg, #5865F2, #4752c4);
+            color: white;
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4);
+        }
+        
+        .btn-discord:hover {
+            background: linear-gradient(90deg, #4752c4, #3c45a5);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(88, 101, 242, 0.6);
+        }
+        
+        /* Recent Videos Section */
+        .recent-videos {
+            margin-bottom: 50px;
+        }
+        
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .video-card {
+            background-color: var(--medium-purple);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-pink);
+            box-shadow: 
+                0 20px 40px rgba(255, 0, 255, 0.2),
+                0 0 30px rgba(176, 38, 255, 0.3);
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background-color: #333;
+            position: relative;
+        }
+        
+        .video-thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+            z-index: 2;
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-white);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+            height: 3em;
+        }
+        
+        .video-date {
+            color: var(--text-glow);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Channel Stats Section */
+        .channel-stats {
+            background-color: var(--medium-purple);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            border: 2px solid var(--light-purple);
+        }
+        
+        .stats-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: var(--text-white);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .stats-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light-purple);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-glow);
+        }
+        
+        /* Progress Bar Section */
+        .subs-progress {
+            margin-top: 30px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .current-subs {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+        
+        .subs-goal {
+            font-size: 1.2rem;
+            color: var(--text-glow);
+        }
+        
+        .goal-text {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-top: 15px;
+            color: var(--text-glow);
+        }
+        
+        .goal-text .highlight {
+            color: var(--neon-pink);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 40px;
+            background-color: var(--light-purple);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            border-radius: 20px;
+            width: 0%;
+            transition: width 1.5s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-white);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+            z-index: 2;
+        }
+        
+        /* Live Update Indicator */
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff5555;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 15px;
+            animation: pulse-red 2s infinite;
+        }
+        
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+        }
+        
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            padding: 60px 0 30px;
+            border-top: 3px solid var(--neon-purple);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(176, 38, 255, 0.5);
+        }
+        
+        .footer-tagline {
+            color: var(--text-glow);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--medium-purple);
+            border-radius: 50%;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            background-color: var(--neon-purple);
+            color: var(--black);
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 1rem;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-glow);
+            font-size: 1.2rem;
+        }
+        
+        .loading-spinner {
+            border: 4px solid var(--light-purple);
+            border-top: 4px solid var(--neon-pink);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Error Message */
+        .error-message {
+            text-align: center;
+            padding: 40px;
+            color: #ff6666;
+            background-color: rgba(255, 0, 0, 0.05);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 0, 0, 0.2);
+        }
+        
+        .error-message i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .profile-pic {
+                width: 150px;
+                height: 150px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0 30px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .brand-name {
+                font-size: 2rem;
+            }
+            
+            .videos-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-name {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .platform-card h3 {
+                font-size: 1.6rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stats-title {
+                font-size: 1.8rem;
+            }
+            
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <i class="fas fa-gamepad brand-icon"></i>
+                    <div class="brand-text">
+                        <div class="brand-name">07STINKY</div>
+                        <div class="brand-tagline">Stinky's Airspace</div>
+                    </div>
+                </div>
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <!-- Profile Picture Section -->
+                <div class="profile-section">
+                    <img src="https://i.imgur.com/7QrQ6aT.png" alt="07Stinky" class="profile-pic" id="profilePicture" onerror="this.src='https://i.pravatar.cc/300?img=68'">
+                    <div class="profile-name">07STINKY</div>
+                </div>
+                
+                <h1><span class="highlight">Airspace</span></h1>
+                <p> Welcome to 07Stinky's discord server. Here you can see future videos, hangout with other members, stream music, participate in events, interact with characters from my videos, and more.!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Column - Platform Links -->
+            <div class="left-column">
+                <section class="platforms">
+                    <h2 class="section-title">Connect With Me</h2>
+                    <div class="platforms-grid">
+                        <!-- YouTube -->
+                        <div class="platform-card platform-youtube neon-box">
+                            <div class="platform-header">
+                                <div class="platform-icon">
+                                    <i class="fab fa-youtube"></i>
+                                </div>
+                                <h3>YouTube Channel</h3>
+                            </div>
+                            <p>Subscribe to my official YouTube channel for the latest gaming content, live streams, and highlights.</p>
+                            <a href="https://www.youtube.com/@07stinky" target="_blank" class="btn btn-youtube">
+                                <i class="fab fa-youtube"></i> Visit My Channel
+                            </a>
+                        </div>
+                        
+                        <!-- Discord -->
+                        <div class="platform-card platform-discord neon-box">
+                            <div class="platform-header">
+                                <div class="platform-icon">
+                                    <i class="fab fa-discord"></i>
+                                </div>
+                                <h3>Discord Server</h3>
+                            </div>
+                            <p>Join my official Discord community to chat with me and other fans, get updates, and participate in events.</p>
+                            <a href="https://discord.gg/07Stinky" target="_blank" class="btn btn-discord">
+                                <i class="fab fa-discord"></i> Join My Server
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Channel Stats -->
+                <section class="channel-stats neon-box">
+                    <h2 class="stats-title">Channel Stats</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="subscriberCount">--</div>
+                            <div class="stat-label">Subscribers <span class="live-indicator" style="font-size: 0.7rem; padding: 2px 8px;">LIVE</span></div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="videoCount">--</div>
+                            <div class="stat-label">Videos</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Subscriber Progress Bar -->
+                    <div class="subs-progress">
+                        <div class="progress-header">
+                            <div class="current-subs" id="currentSubsText">--</div>
+                            <div class="subs-goal">Goal: 10,000</div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                            <div class="progress-text" id="progressText">0%</div>
+                        </div>
+                        
+                        <div class="goal-text">
+                            <span id="subsRemaining">10,000</span> more to reach <span class="highlight">10K</span> goal!
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column - Recent Videos -->
+            <div class="right-column">
+                <section class="recent-videos">
+                    <h2 class="section-title">Recent Videos</h2>
+                    
+                    <div id="videosLoading" class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Loading recent videos...</p>
+                    </div>
+                    
+                    <div class="videos-container" id="videosContainer">
+                        <!-- Videos will be loaded here dynamically -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">07STINKY</div>
+                <p class="footer-tagline">This is the official website for 07Stinky. All links and content are managed directly by 07Stinky.</p>
+                
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@07stinky" target="_blank" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://discord.gg/07Stinky" target="_blank" class="social-link">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                </div>
+                
+                <p class="copyright" id="copyrightYear"></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===================================================================
+        // HARDCODED CONFIGURATION - REPLACE THESE VALUES WITH YOUR ACTUAL ONES
+        // ===================================================================
+        
+        // REPLACE THIS WITH YOUR YOUTUBE API KEY
+        const YOUTUBE_API_KEY = 'Put ur api key';
+        
+        // REPLACE THIS WITH 07STINKY'S CHANNEL ID
+        const CHANNEL_ID = 'UC8tobCZ72J1rO52jkjxpAwA';
+        
+        // Profile Picture URL - You can change this to your actual image
+        const PROFILE_PICTURE_URL = '07stinky_emblem.png';
+        
+        // ===================================================================
+        // END OF CONFIGURATION
+        // ===================================================================
+        
+        // Configuration
+        const SUBSCRIBER_GOAL = 10000; // 10K goal
+        const UPDATE_INTERVAL = 30000; // Update every 30 seconds (in milliseconds)
+        
+        // DOM Elements
+        const videosContainer = document.getElementById('videosContainer');
+        const videosLoading = document.getElementById('videosLoading');
+        const subscriberCount = document.getElementById('subscriberCount');
+        const videoCount = document.getElementById('videoCount');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const currentSubsText = document.getElementById('currentSubsText');
+        const subsRemaining = document.getElementById('subsRemaining');
+        const copyrightYear = document.getElementById('copyrightYear');
+        const profilePicture = document.getElementById('profilePicture');
+        
+        // Set profile picture
+        profilePicture.src = PROFILE_PICTURE_URL;
+        
+        // Set current year in copyright
+        copyrightYear.textContent = `© ${new Date().getFullYear()} 07Stinky. All rights reserved. | Official Website`;
+        
+        // Format numbers with commas
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        
+        // Update progress bar with animation
+        function updateProgressBar(currentSubs) {
+            const percentage = Math.min((currentSubs / SUBSCRIBER_GOAL) * 100, 100);
+            
+            // Animate progress bar width
+            progressBar.style.width = `${percentage}%`;
+            
+            // Animate progress text
+            let currentPercent = 0;
+            const animateText = setInterval(() => {
+                if (currentPercent >= percentage) {
+                    clearInterval(animateText);
+                    progressText.textContent = `${percentage.toFixed(1)}%`;
+                } else {
+                    currentPercent += 1;
+                    progressText.textContent = `${currentPercent.toFixed(1)}%`;
+                }
+            }, 15);
+            
+            // Update current subs text with counting animation
+            let currentSubsDisplay = parseInt(currentSubsText.textContent.replace(/,/g, '')) || 0;
+            const targetSubs = currentSubs;
+            const step = Math.max(1, Math.floor((targetSubs - currentSubsDisplay) / 100));
+            
+            const animateSubs = setInterval(() => {
+                if (currentSubsDisplay >= targetSubs) {
+                    clearInterval(animateSubs);
+                    currentSubsText.textContent = formatNumber(targetSubs);
+                } else {
+                    currentSubsDisplay += step;
+                    currentSubsText.textContent = formatNumber(currentSubsDisplay);
+                }
+            }, 10);
+            
+            // Calculate and update remaining subs
+            const remaining = SUBSCRIBER_GOAL - currentSubs;
+            if (remaining > 0) {
+                subsRemaining.textContent = formatNumber(remaining);
+            } else {
+                subsRemaining.textContent = '0';
+                document.querySelector('.goal-text').innerHTML = 'Goal <span class="highlight">ACHIEVED!</span> 🎉';
+            }
+        }
+        
+        // Display videos
+        function displayVideos(videos) {
+            videosContainer.innerHTML = '';
+            
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card neon-box';
+                
+                // Format date
+                const date = new Date(video.publishedAt);
+                const formattedDate = date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                
+                videoCard.innerHTML = `
+                    <a href="https://www.youtube.com/watch?v=${video.videoId}" target="_blank" style="text-decoration: none; color: inherit;">
+                        <div style="position: relative;">
+                            <img src="${video.thumbnail}" alt="${video.title}" class="video-thumbnail" onerror="this.src='https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg'">
+                            <i class="fas fa-play play-icon"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">${video.title}</h3>
+                            <div class="video-date">
+                                <i class="far fa-calendar"></i> ${formattedDate}
+                            </div>
+                        </div>
+                    </a>
+                `;
+                
+                videosContainer.appendChild(videoCard);
+            });
+            
+            // Hide loading indicator
+            videosLoading.style.display = 'none';
+        }
+        
+        // Fetch YouTube data
+        async function fetchYouTubeData() {
+            try {
+                videosLoading.innerHTML = '<div class="loading-spinner"></div><p>Loading channel data...</p>';
+                videosLoading.style.display = 'block';
+                
+                // Check if API key and channel ID are set
+                if (YOUTUBE_API_KEY.includes('YOUR_YOUTUBE_API_KEY') || CHANNEL_ID.includes('YOUR_CHANNEL_ID')) {
+                    throw new Error('Please set your YouTube API key and Channel ID in the JavaScript configuration section.');
+                }
+                
+                // Get channel statistics
+                const channelResponse = await fetch(
+                    `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}`
+                );
+                
+                const channelData = await channelResponse.json();
+                
+                if (channelData.items && channelData.items.length > 0) {
+                    const stats = channelData.items[0].statistics;
+                    const subCount = parseInt(stats.subscriberCount);
+                    const vidCount = parseInt(stats.videoCount);
+                    
+                    // Update stats with animation
+                    subscriberCount.textContent = formatNumber(subCount);
+                    videoCount.textContent = formatNumber(vidCount);
+                    updateProgressBar(subCount);
+                } else {
+                    throw new Error('Channel statistics not found. Please check your Channel ID.');
+                }
+                
+                // Fetch recent videos
+                const videosResponse = await fetch(
+                    `https://www.googleapis.com/youtube/v3/search?key=${YOUTUBE_API_KEY}&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=6&type=video`
+                );
+                
+                const videosData = await videosResponse.json();
+                
+                if (videosData.items && videosData.items.length > 0) {
+                    const videos = videosData.items.map(item => ({
+                        title: item.snippet.title,
+                        thumbnail: item.snippet.thumbnails.medium ? item.snippet.thumbnails.medium.url : item.snippet.thumbnails.default.url,
+                        videoId: item.id.videoId,
+                        publishedAt: item.snippet.publishedAt
+                    }));
+                    
+                    displayVideos(videos);
+                } else {
+                    // If no videos found, try alternative method (uploads playlist)
+                    const uploadsResponse = await fetch(
+                        `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=UU${CHANNEL_ID.substring(2)}&key=${YOUTUBE_API_KEY}&maxResults=6`
+                    );
+                    
+                    const uploadsData = await uploadsResponse.json();
+                    
+                    if (uploadsData.items && uploadsData.items.length > 0) {
+                        const videos = uploadsData.items.map(item => ({
+                            title: item.snippet.title,
+                            thumbnail: item.snippet.thumbnails.medium ? item.snippet.thumbnails.medium.url : item.snippet.thumbnails.default.url,
+                            videoId: item.snippet.resourceId.videoId,
+                            publishedAt: item.snippet.publishedAt
+                        }));
+                        
+                        displayVideos(videos);
+                    } else {
+                        throw new Error('No videos found for this channel.');
+                    }
+                }
+                
+                console.log(`Data updated at: ${new Date().toLocaleTimeString()}`);
+                
+            } catch (error) {
+                console.error('Error fetching YouTube data:', error);
+                
+                // Show error message
+                videosLoading.innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Error Loading YouTube Data</h3>
+                        <p>${error.message}</p>
+                        <p style="margin-top: 15px; font-size: 0.9rem; color: #ff9999;">
+                            Please make sure you have:<br>
+                            1. Replaced the API key and Channel ID in the JavaScript<br>
+                            2. The YouTube Data API v3 is enabled in Google Cloud Console<br>
+                            3. The API key is not expired or restricted
+                        </p>
+                        <button onclick="location.reload()" style="margin-top: 15px; padding: 10px 20px; background: var(--neon-purple); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            Retry Loading
+                        </button>
+                    </div>
+                `;
+                
+                // Reset stats
+                subscriberCount.textContent = '--';
+                videoCount.textContent = '--';
+                currentSubsText.textContent = '--';
+                progressBar.style.width = '0%';
+                progressText.textContent = '0%';
+            }
+        }
+        
+        // Function to update only subscriber count (for live updates)
+        async function updateSubscriberCount() {
+            try {
+                const channelResponse = await fetch(
+                    `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}`
+                );
+                
+                const channelData = await channelResponse.json();
+                
+                if (channelData.items && channelData.items.length > 0) {
+                    const stats = channelData.items[0].statistics;
+                    const subCount = parseInt(stats.subscriberCount);
+                    const vidCount = parseInt(stats.videoCount);
+                    
+                    // Only update if the count has changed
+                    const currentSubs = parseInt(subscriberCount.textContent.replace(/,/g, ''));
+                    if (currentSubs !== subCount) {
+                        // Add a notification effect
+                        subscriberCount.style.color = '#00ff00';
+                        subscriberCount.style.textShadow = '0 0 10px #00ff00';
+                        setTimeout(() => {
+                            subscriberCount.style.color = '';
+                            subscriberCount.style.textShadow = '';
+                        }, 1000);
+                        
+                        // Update the count
+                        subscriberCount.textContent = formatNumber(subCount);
+                        updateProgressBar(subCount);
+                        videoCount.textContent = formatNumber(vidCount);
+                        
+                        console.log(`Subscriber count updated: ${formatNumber(subCount)} at ${new Date().toLocaleTimeString()}`);
+                    }
+                }
+            } catch (error) {
+                console.error('Error updating subscriber count:', error);
+            }
+        }
+        
+        // Initialize the page when loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial data load
+            fetchYouTubeData();
+            
+            // Set up live updates for subscriber count
+            setInterval(updateSubscriberCount, UPDATE_INTERVAL);
+            
+            // Add visual effect for live updates
+            setInterval(() => {
+                const liveIndicator = document.querySelector('.live-indicator');
+                liveIndicator.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    liveIndicator.style.transform = 'scale(1)';
+                }, 300);
+            }, 5000);
+        });
+        
+        // Add a visual effect when the page is visible (for live updates)
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                // Page is visible, refresh data
+                updateSubscriberCount();
+            }
+        });
+    </script>
+</body>
+</html>
